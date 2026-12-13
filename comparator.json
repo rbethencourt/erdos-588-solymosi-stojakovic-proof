@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos588.erdos_588.variants.karteszi",
+    "Erdos588.erdos_588.variants.grunbaum",
+    "Erdos588.erdos_588.variants.solymosi_stojakovic",
+    "Erdos588.erdos_588.variants.grunbaum_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

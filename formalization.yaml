@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #588 Lower Bounds (Solymosi–Stojaković, Grünbaum, Kárteszi)"
+  description: >-
+    A complete, elementary Lean 4 formalization of all four previously unproved
+    research-solved lower-bound theorems in FormalConjectures/ErdosProblems/588.lean:
+    Solymosi and Stojaković's (2013) Behrend-sphere construction proving
+    f_k(n) >= c * n^(2 - C / sqrt(log n)) for every k >= 4, together with its
+    immediate consequences Grünbaum (1976) f_k(n) >= c * n^(1 + 1/(k-2)),
+    Kárteszi (1963) f_k(n) >= c * n * log n, and the disproof of Erdős's
+    speculation that f_k(n) = O(n^(1 + 1/(k-2))). Uses elementary moment-curve
+    polynomial roots for collinearity-reflecting linear projections R^D -> R^2
+    and a unified even/odd concentric-sphere Behrend grid construction.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "52C30", "05B30"]
+
+sources:
+  - title: "Many collinear k-tuples with no k+1 collinear points"
+    authors:
+      - "József Solymosi"
+      - "Miloš Stojaković"
+    id: "https://doi.org/10.1007/s00454-013-9537-6"
+    type: "article"
+    location: "Discrete & Computational Geometry 50 (2013), 811–820"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the main lower bound f_k(n) >>_k n^(2 - C/sqrt(log n)) for
+      all k >= 4 via concentric spheres in high-dimensional grids and generic
+      planar projection, from which Kárteszi (1963), Grünbaum (1976), and the
+      refutation of Grünbaum's order follow directly.
+  - title: "New views on some old questions of combinatorial geometry"
+    authors:
+      - "Branko Grünbaum"
+    type: "article"
+    location: "Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973), Tomo I (1976), 451–468"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Derived here as an asymptotic corollary of the formalized
+      Solymosi–Stojaković lower bound.
+  - title: "Sylvester egy tételéről és Erdős egy sejtéséről"
+    authors:
+      - "Ferenc Kárteszi"
+    type: "article"
+    location: "Matematikai Lapok 14 (1963), 3–10"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Derived here as an asymptotic corollary of the formalized
+      Solymosi–Stojaković lower bound.
+  - title: "Formal Conjectures: ErdosProblems/588.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/588.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/588.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 9c07ad104a66d835e6318480010d5c17f940adec;
+      formalized theorem statements matching Challenge.lean word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/588.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves all four previously unproved research-solved lower-bound theorems
+      (variants.karteszi, variants.grunbaum, variants.solymosi_stojakovic,
+      variants.grunbaum_order) in google-deepmind/formal-conjectures at commit
+      9c07ad104a66d835e6318480010d5c17f940adec.
+
+status:
+  scope: >-
+    Proves all four lower-bound theorems in Erdos588 (karteszi, grunbaum,
+    solymosi_stojakovic, and grunbaum_order) for every k >= 4, with zero sorry,
+    zero native_decide, no weakened hypotheses, and standard Lean axioms
+    [propext, Classical.choice, Quot.sound] only. The main open conjecture
+    erdos_588 (f_k(n) = o(n^2) for k >= 4) is not proved here and remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Open Recursion Lean (Gen 13) + Lean 4"
+      tool_setup: >-
+        Human-directed Open Recursive Self-Improvement (Open RSI) and Lean 4
+        formalization pipeline running locally on Apple Silicon (M5 Max):
+        Lean 4.35.0-rc2 formalization, static Palomar layout/metadata checks,
+        local lake build and #print axioms audit, and comparator.json configured
+        for Palomar CI Comparator verification (Lean 4 kernel, con-ron, and
+        NanoDa).
+      cost:
+        wall_time: "~18 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Interactive human-AI research workflow directed by Ryan Bethencourt;
+        unified even/odd concentric-sphere Behrend grid construction paired
+        with elementary moment-curve Polynomial.roots generic planar projection.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.35.0-rc2 and verified locally via lake build and
+    #print axioms (standard axioms only), with comparator.json configured for
+    Palomar CI Comparator verification (Lean 4 kernel, con-ron, and NanoDa).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and Erdos588/Defs.lean were audited
+    word-for-word against google-deepmind/formal-conjectures at pinned commit
+    9c07ad104a66d835e6318480010d5c17f940adec (ErdosProblems/588.lean and
+    EuclideanGeometry helpers). Zero sorry, zero native_decide, and
+    #print axioms confirms only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos588"
+  statements:
+    - source: "Solymosi & Stojaković (2013), main lower bound"
+      lean: "Erdos588.erdos_588.variants.solymosi_stojakovic"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos588.erdos_588.variants.solymosi_stojakovic in
+        google-deepmind/formal-conjectures (commit
+        9c07ad104a66d835e6318480010d5c17f940adec).
+    - source: "Grünbaum (1976), lower bound"
+      lean: "Erdos588.erdos_588.variants.grunbaum"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos588.erdos_588.variants.grunbaum in
+        google-deepmind/formal-conjectures (commit
+        9c07ad104a66d835e6318480010d5c17f940adec).
+    - source: "Kárteszi (1963), lower bound"
+      lean: "Erdos588.erdos_588.variants.karteszi"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos588.erdos_588.variants.karteszi in
+        google-deepmind/formal-conjectures (commit
+        9c07ad104a66d835e6318480010d5c17f940adec).
+    - source: "Disproof of Grünbaum-order speculation (corollary of Solymosi–Stojaković 2013)"
+      lean: "Erdos588.erdos_588.variants.grunbaum_order"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos588.erdos_588.variants.grunbaum_order in
+        google-deepmind/formal-conjectures (commit
+        9c07ad104a66d835e6318480010d5c17f940adec).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  József Solymosi, Miloš Stojaković, Branko Grünbaum, Ferenc Kárteszi,
+  Paul Erdős, and the Open Recursion / Open RSI open-source ecosystem.
